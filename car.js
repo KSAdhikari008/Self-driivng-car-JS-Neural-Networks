@@ -13,6 +13,7 @@ class Car{
         this.accelaration = 0.2;
         this.maxSpeed = 4;
         this.friction = 0.1;
+        this.angle = 0;
         
     }
 
@@ -45,26 +46,39 @@ class Car{
         if(Math.abs(this.speed) < this.friction){
             this.speed = 0;
         }
+        
+        if(this.speed!=0){
+            // reverse the direction of the car when going backward 
+            const flip = this.speed>0?1:-1;
+            
+            if(this.control.left){
+                this.angle += 0.03*flip;
+            }
+            if(this.control.right){
+                this.angle -= 0.03*flip;
+            }
+        } 
 
-        // move the car based with the speed value
-        this.y -= this.speed;
-
-        if(this.control.left){
-            this.x -= 2;
-        }
-        if(this.control.right){
-            this.x += 2;
-        }
+        // update the position of the car based on the speed and angle
+        this.x -= Math.sin(this.angle)*this.speed;
+        this.y -= Math.cos(this.angle)*this.speed;
+        // this.y -= this.speed;
     }
 
     draw(ctx){
+        ctx.save();
+        ctx.translate(this.x, this.y);
+        ctx.rotate(- this.angle);
+
         ctx.beginPath();
         ctx.rect(
-            this.x - this.width/2,
-            this.y - this.height/2,
+            - this.width/2,
+            - this.height/2,
             this.width,
             this.height
         )
         ctx.fill();
+
+        ctx.restore();
     }
 }

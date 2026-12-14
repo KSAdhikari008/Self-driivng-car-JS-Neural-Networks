@@ -5,7 +5,7 @@ canvas.width = 200;
 const ctx = canvas.getContext("2d"); 
 
 // demo of car for now
-const car = new Car(100,100,30,50);
+const car = new Car(100,600,30,50);
 
 animate();
 
