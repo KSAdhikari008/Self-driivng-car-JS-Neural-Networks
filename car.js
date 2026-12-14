@@ -47,8 +47,9 @@ class Car{
             this.speed = 0;
         }
         
+        // the car only turns when its speed is not zero
         if(this.speed!=0){
-            // reverse the direction of the car when going backward 
+            // reverse the rotation of the car when going backward (y increasing)
             const flip = this.speed>0?1:-1;
             
             if(this.control.left){
