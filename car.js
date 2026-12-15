@@ -17,7 +17,7 @@ class Car{
         
     }
 
-    update(){
+    #move(){
         // update speed by the accelaration value with evey keypress 
         if(this.control.forward){
             this.speed += this.accelaration;
@@ -64,6 +64,10 @@ class Car{
         this.x -= Math.sin(this.angle)*this.speed;
         this.y -= Math.cos(this.angle)*this.speed;
         // this.y -= this.speed;
+    }
+
+    update(){
+        this.#move();
     }
 
     draw(ctx){
