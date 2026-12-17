@@ -15,7 +15,11 @@ function animate(){
     car.update();
     ctx.clearRect(0, 0, canvas.width, canvas.height); // clear the canvas before drawing the next frame
     
+    ctx.save();
+    ctx.translate(0, canvas.height*0.8 - car.y); // translate canvas by how much the car has moved up.
     road.draw(ctx);
     car.draw(ctx);
+    ctx.restore();
+
     requestAnimationFrame(animate); // runs with every browser screen refresh, usually 60fps.
 }

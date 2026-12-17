@@ -14,6 +14,16 @@ class Road{
 
         this.laneWidth = (this.right - this.left)/(this.laneCount);
 
+        const topLeft = {x:this.left, y:this.top};
+        const topRight = {x:this.right, y:this.top};
+        const bottomLeft = {x:this.left, y:this.bottom};
+        const bottomRight = {x:this.right, y:this.bottom};
+
+        this.borders = [
+            [topLeft, bottomLeft],
+            [topRight, bottomRight]
+        ]
+
     }
 
     getLaneCenter(laneIndex){
@@ -26,14 +36,23 @@ class Road{
         ctx.lineWidth = 5;
         ctx.strokeStyle = "white";
         
-        for (let i = 0; i <=this.laneCount; i++) {    
+        for (let i = 1; i <this.laneCount; i++) {    
             const left = this.left + this.laneWidth*i;
             // dash of 20px with gap of 20px on inside lane lines. 
-            ctx.setLineDash(i==0||i==this.laneCount?[]:[20,20]);
+            ctx.setLineDash([20,20]);
             ctx.beginPath();
             ctx.moveTo(left, this.top);
             ctx.lineTo(left,this.bottom);
             ctx.stroke();
         }
+        // filled lines for boundaries.
+        ctx.setLineDash([]);
+        this.borders.forEach(border => {
+            const [top, bottom] = border;
+            ctx.beginPath();
+            ctx.moveTo(top.x, top.y);
+            ctx.lineTo(bottom.x, bottom.y);
+            ctx.stroke();
+        })
     }
 }
