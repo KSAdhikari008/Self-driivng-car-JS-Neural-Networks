@@ -6,6 +6,12 @@ class Car{
         this.width = width;
         this.height = height;
 
+        this.image = new Image();
+        this.image.addEventListener("error", () => {
+            console.error(`Failed to load car image: ${this.image.src}`);
+        });
+        this.image.src = new URL("car1.png", document.baseURI).href;
+
         // Car controls & configurations
         this.control = new Controls();
         
@@ -74,14 +80,15 @@ class Car{
         ctx.translate(this.x, this.y);
         ctx.rotate(- this.angle);
 
-        ctx.beginPath();
-        ctx.rect(
-            - this.width/2,
-            - this.height/2,
-            this.width,
-            this.height
-        )
-        ctx.fill();
+        if (this.image.complete && this.image.naturalWidth > 0) {
+            ctx.drawImage(
+                this.image,
+                - this.width/2,
+                - this.height/2,
+                this.width,
+                this.height
+            );
+        }
 
         ctx.restore();
     }
