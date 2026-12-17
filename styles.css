@@ -10,3 +10,40 @@ body{
 #myCanvas{
     background-color: rgb(43, 43, 43);
 }
+
+.mobile-controls{
+    display: none;
+}
+
+@media (max-width: 700px){
+    .mobile-controls{
+        position: fixed;
+        width: 100%;
+        padding: 0 12px;
+        box-sizing: border-box;
+        bottom: calc(12px + env(safe-area-inset-bottom));
+        display: flex;
+        justify-content: space-between;
+        pointer-events: none; /* prevents pointer interactions, they r passed down beneath instead*/
+        z-index: 1;
+    }
+
+    .control-group{
+        display: flex;
+        gap: 8px;
+        pointer-events: auto;
+    }
+
+    .mobile-controls button{
+        width: 60px;
+        height: 60px;
+        border: 1px solid rgba(255, 255, 255, 0.7);
+        border-radius: 12px;
+        background: rgba(25, 25, 25, 0.75);
+        color: white;
+        font-size: 28px;
+        touch-action: none; /* prevents pan or zoom when touched (ex. continously pressed by user*/
+        user-select: none; /* prevents from symbol/text being selected.*/
+        -webkit-user-select: none;
+    }
+}

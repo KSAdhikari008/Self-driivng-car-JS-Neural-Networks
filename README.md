@@ -4,7 +4,7 @@
 
    ## Overview
 
-   The car is controlled by the user with the arrow keys. The road and car are drawn on a canvas, and the canvas view follows the car vertically so the car stays near the bottom of the screen as it drives.
+   The car is controlled by the user with the arrow keys, or with on-screen buttons on small screens. The road and car are drawn on a canvas, and the canvas view follows the car vertically so the car stays near the bottom of the screen as it drives.
 
    ## Features
 
@@ -21,6 +21,8 @@
    | Down arrow | Reverse |
    | Left arrow | Steer left |
    | Right arrow | Steer right |
+
+   On screens 700 pixels wide or smaller, on-screen buttons provide the same controls. Press and hold a button to keep accelerating, reversing, or steering.
 
    ## Tech Stack
 
