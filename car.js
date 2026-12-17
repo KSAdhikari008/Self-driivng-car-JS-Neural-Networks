@@ -11,7 +11,7 @@ class Car{
         
         this.speed = 0;
         this.accelaration = 0.2;
-        this.maxSpeed = 4;
+        this.maxSpeed = 5;
         this.friction = 0.1;
         this.angle = 0;
         
@@ -53,10 +53,10 @@ class Car{
             const flip = this.speed>0?1:-1;
             
             if(this.control.left){
-                this.angle += 0.03*flip;
+                this.angle += 0.025*flip;
             }
             if(this.control.right){
-                this.angle -= 0.03*flip;
+                this.angle -= 0.025*flip;
             }
         } 
 

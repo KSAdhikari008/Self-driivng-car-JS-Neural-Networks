@@ -1,21 +1,26 @@
    # Self-Driving Car Simulation
 
-   A browser-based self-driving car simulation built using vanilla JavaScript and the HTML5 Canvas API. The project explores the fundamentals of autonomous driving, neural networks, sensor simulation, and real-time graphics without relying on external frameworks.
+   A small browser-based driving simulation built with vanilla JavaScript and the HTML5 Canvas API. The current version lets you drive a car along a three-lane road; autonomous driving and machine-learning features are not implemented yet.
 
    ## Overview
 
-   This project demonstrates how a virtual car can perceive its surroundings and make driving decisions using JavaScript.
-
-   It combines canvas-based rendering, simulated driving mechanics, and machine learning concepts to create an interactive autonomous driving environment.
+   The car is controlled by the user with the arrow keys. The road and car are drawn on a canvas, and the canvas view follows the car vertically so the car stays near the bottom of the screen as it drives.
 
    ## Features
 
-   - **Canvas Rendering:** Visual representation of the road, vehicles, and simulation environment using HTML5 Canvas.
-   - **Car Physics:** Simulation of vehicle movement, acceleration, and steering.
-   - **Sensor Simulation:** Virtual sensors to detect road boundaries and nearby obstacles.
-   - **Neural Networks:** Implementation of neural network concepts for autonomous driving decisions.
-   - **Collision Detection:** Detection of collisions between vehicles and road boundaries.
-   - **Real-Time Simulation:** Continuous rendering and updates using JavaScript.
+   - **Road rendering:** A three-lane road with solid outer edges and dashed lane dividers.
+   - **Player-controlled car:** Forward, reverse, steering, acceleration, and friction-based deceleration.
+   - **Camera tracking:** The canvas context is translated while drawing to keep the car at a fixed vertical screen position.
+   - **Animation loop:** The scene updates and redraws using `requestAnimationFrame`.
+
+   ## Controls
+
+   | Key | Action |
+   | --- | --- |
+   | Up arrow | Accelerate / drive forward |
+   | Down arrow | Reverse |
+   | Left arrow | Steer left |
+   | Right arrow | Steer right |
 
    ## Tech Stack
 
@@ -23,7 +28,6 @@
    - CSS3
    - JavaScript (Vanilla JS)
    - HTML5 Canvas API
-   - Neural Networks / Machine Learning Concepts
 
    ## Technical Deep Dive
 
@@ -83,8 +87,8 @@
 
    ```js
    const flip = this.speed > 0 ? 1 : -1;
-   this.angle += 0.03 * flip; // Left
-   this.angle -= 0.03 * flip; // Right
+   this.angle += 0.025 * flip; // Left
+   this.angle -= 0.025 * flip; // Right
    ```
 
    The `flip` value reverses the steering-angle change when the car is moving backward. This keeps the same left/right controls aligned with the car's direction of travel while reversing.
@@ -116,18 +120,14 @@
 
    Alternatively, use the **Live Server** extension in VS Code to run the project locally.
 
-   ## Learning Objectives
+   ## Current Limitations
 
-   This project provides practical exposure to:
-
-   - Working with the HTML5 Canvas API.
-   - Understanding coordinate systems and 2D rendering.
-   - Implementing basic vehicle movement and physics.
-   - Understanding sensor-based obstacle detection.
-   - Exploring neural networks and autonomous decision-making.
-   - Applying JavaScript to build interactive simulations.
+   - The car is manually controlled; there is no autonomous driving or neural network.
+   - Sensors, traffic, and collision detection are not implemented.
+   - The canvas is 200 pixels wide and uses the window height when the page loads; it does not currently resize with the window.
+   - Movement and friction are updated per animation frame rather than based on elapsed time, so driving behavior can vary with frame rate.
 
    ## Project Purpose
 
-   The goal of this project is to explore the fundamentals of self-driving car simulations by combining graphics programming, physics, and machine learning concepts using JavaScript.
+   This project is an early step toward exploring driving simulations. The current focus is on canvas rendering, basic vehicle movement, keyboard input, and camera tracking. Sensor simulation and autonomous driving are possible future extensions, not current features.
 
