@@ -8,6 +8,7 @@ class Controls{
         
         // Add keyboard listener (private method)
         this.#addKeyBoardListener();
+        this.#addMobileControlListeners();
     }
 
     #addKeyBoardListener(){
@@ -48,5 +49,32 @@ class Controls{
         }
     }
 
+    #addMobileControlListeners(){
+        document.querySelectorAll(".mobile-controls button[data-key]").forEach((button)=>{
+            const key = button.dataset.key;
+            let pressed = false;
+            const dispatchKeyEvent = (type)=>{
+                document.dispatchEvent(new KeyboardEvent(type, {key, bubbles: true}));
+            };
 
+            // pointerdown(works with touch, mouse, stylus)
+            button.addEventListener("pointerdown", (event)=>{
+                event.preventDefault();
+                button.setPointerCapture(event.pointerId); // ensures btn receives ptr events even if ptr moves outside after touch
+                pressed = true;
+                dispatchKeyEvent("keydown");
+            });
+
+            const releaseKey = ()=>{
+                if(!pressed){
+                    return;
+                }
+                pressed = false;
+                dispatchKeyEvent("keyup");
+            };
+            button.addEventListener("pointerup", releaseKey);
+            button.addEventListener("pointercancel", releaseKey); // when browser cancels the pointer event (e.g., when the user switches tabs or the device goes to sleep)
+            button.addEventListener("lostpointercapture", releaseKey); // when the pointer/touch is captured by another element.
+        });
+    }
 }
