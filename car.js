@@ -77,7 +77,7 @@ class Car{
 
     update(){
         this.#move();
-        this.sensors.update(this.angle);
+        this.sensors.update();
     }
 
     draw(ctx){

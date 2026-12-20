@@ -9,14 +9,14 @@ class Sensor{
 
     }
 
-    update(angle){
+    #castRays(){
         this.rays = [];
         for(let i = 0; i<this.rayCount; i++){
             const rayAngle = lerp(
                 this.raySpread/2,
                 -this.raySpread/2,
                 this.rayCount === 1 ? 0.5 : i/(this.rayCount-1) // t is b/w 0 and 1
-            ) + angle;
+            ) + this.car.angle;
 
             const start = {x: this.car.x, y:this.car.y}
             const end = {
@@ -28,7 +28,11 @@ class Sensor{
         }
     }
 
-    draw(ctx, angle){
+    update(){
+        this.#castRays();
+    }
+
+    draw(ctx){
         ctx.strokeStyle = "yellow";
         ctx.lineWidth = 3;
         for(let i = 0; i<this.rayCount; i++){
@@ -36,7 +40,6 @@ class Sensor{
             ctx.moveTo(this.rays[i][0].x, this.rays[i][0].y);
             ctx.lineTo(this.rays[i][1].x, this.rays[i][1].y);
             ctx.stroke();
-            // ctx.rotate(angle);
         }
     }
 }
