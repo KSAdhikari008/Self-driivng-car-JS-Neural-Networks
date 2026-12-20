@@ -6,24 +6,28 @@ class Car{
         this.width = width;
         this.height = height;
 
+        // Car movement properties
+        this.speed = 0;
+        this.accelaration = 0.2;
+        this.maxSpeed = 5;
+        this.friction = 0.1;
+        this.angle = 0;
+
+        // Car image
         this.image = new Image();
         this.image.addEventListener("error", () => {
             console.error(`Failed to load car image: ${this.image.src}`);
         });
         this.image.src = new URL("car1.png", document.baseURI).href;
 
-        // Car controls & configurations
-        this.control = new Controls();
         
-        this.speed = 0;
-        this.accelaration = 0.2;
-        this.maxSpeed = 5;
-        this.friction = 0.1;
-        this.angle = 0;
+        // Controls & Sensors configurations
+        this.sensors = new Sensor(this, 7, 150, Math.PI/2);
+        this.control = new Controls();
         
     }
 
-    #move(){
+    #move(){  
         // update speed by the accelaration value with evey keypress 
         if(this.control.forward){
             this.speed += this.accelaration;
@@ -73,14 +77,16 @@ class Car{
 
     update(){
         this.#move();
+        this.sensors.update(this.angle);
     }
 
     draw(ctx){
         ctx.save();
         ctx.translate(this.x, this.y);
-        ctx.rotate(- this.angle);
+        ctx.rotate(-this.angle);
 
-        if (this.image.complete && this.image.naturalWidth > 0) {
+        // Draw the car image only if it has been loaded successfully
+        if (this.image.complete && this.image.naturalWidth > 0) { 
             ctx.drawImage(
                 this.image,
                 - this.width/2,
@@ -91,5 +97,7 @@ class Car{
         }
 
         ctx.restore();
+
+        this.sensors.draw(ctx);
     }
 }
