@@ -12,7 +12,7 @@ const car = new Car(road.getLaneCenter(middleLaneIndex), canvas.height*0.8, 913/
 animate();
 
 function animate(){
-    car.update();
+    car.update(road.borders);
     ctx.clearRect(0, 0, canvas.width, canvas.height); // clear the canvas before drawing the next frame
     
     ctx.save();

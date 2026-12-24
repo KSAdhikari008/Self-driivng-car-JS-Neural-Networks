@@ -80,19 +80,20 @@ class Car{
         const rad = Math.hypot(this.width, this.height)/2;
         const alpha = Math.atan2(this.width, this.height);
 
-         points.push({
+        
+        points.push({ // top left corner
             x:this.x-Math.sin(this.angle-alpha)*rad,
             y:this.y-Math.cos(this.angle-alpha)*rad
         });
-        points.push({
+        points.push({ // top right corner
             x:this.x-Math.sin(this.angle+alpha)*rad,
             y:this.y-Math.cos(this.angle+alpha)*rad
         });
-        points.push({
+        points.push({ // bottom left corner
             x:this.x-Math.sin(Math.PI+this.angle-alpha)*rad,
             y:this.y-Math.cos(Math.PI+this.angle-alpha)*rad
         });
-        points.push({
+        points.push({ // bottom left corner
             x:this.x-Math.sin(Math.PI+this.angle+alpha)*rad,
             y:this.y-Math.cos(Math.PI+this.angle+alpha)*rad
         });
@@ -100,26 +101,38 @@ class Car{
         return points;
     }
 
-    update(){
+    #assesDamage(roadBorders){
+        for(let i = 0; i<roadBorders.length; i++){
+            if(polygonIntersect(this.polygon, roadBorders[i])) return true;
+        }
+        return false;
+    }
+
+    update(roadBorders){
         this.#move();
         this.polygon = this.#createPolygon();
+        this.damage = this.#assesDamage(roadBorders);
         this.sensors.update();
     }
 
     draw(ctx){
-    
+        ctx.save();
         ctx.beginPath();
         ctx.moveTo(this.polygon[0].x,this.polygon[0].y);
         for(let i=1;i<this.polygon.length;i++){
             ctx.lineTo(this.polygon[i].x,this.polygon[i].y);
         }
-        ctx.fill();
+        ctx.closePath();
+        ctx.strokeStyle = "grey";
+        ctx.lineWidth = 2;
+        ctx.stroke();
+        ctx.restore();
+
         this.sensors.draw(ctx);
 
         ctx.save();
         ctx.translate(this.x, this.y);
         ctx.rotate(-this.angle);
-
         // Draw the car image only if it has been loaded successfully
         if (this.image.complete && this.image.naturalWidth > 0) { 
             ctx.drawImage(
@@ -131,6 +144,5 @@ class Car{
             );
         }
         ctx.restore();
-
     }
 }

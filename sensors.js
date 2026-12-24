@@ -33,7 +33,7 @@ class Sensor{
     }
 
     draw(ctx){
-        ctx.strokeStyle = "yellow";
+        ctx.strokeStyle = "skyblue";
         ctx.lineWidth = 3;
         for(let i = 0; i<this.rayCount; i++){
             ctx.beginPath();
