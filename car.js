@@ -12,6 +12,7 @@ class Car{
         this.maxSpeed = 5;
         this.friction = 0.1;
         this.angle = 0;
+        this.damaged = false;
 
         // Car image
         this.image = new Image();
@@ -75,31 +76,40 @@ class Car{
         this.y -= Math.cos(this.angle)*this.speed;
     }
 
+
     #createPolygon(){
-        const points = [];
         const rad = Math.hypot(this.width, this.height)/2;
         const alpha = Math.atan2(this.width, this.height);
 
-        
-        points.push({ // top left corner
-            x:this.x-Math.sin(this.angle-alpha)*rad,
-            y:this.y-Math.cos(this.angle-alpha)*rad
-        });
-        points.push({ // top right corner
-            x:this.x-Math.sin(this.angle+alpha)*rad,
-            y:this.y-Math.cos(this.angle+alpha)*rad
-        });
-        points.push({ // bottom left corner
-            x:this.x-Math.sin(Math.PI+this.angle-alpha)*rad,
-            y:this.y-Math.cos(Math.PI+this.angle-alpha)*rad
-        });
-        points.push({ // bottom left corner
-            x:this.x-Math.sin(Math.PI+this.angle+alpha)*rad,
-            y:this.y-Math.cos(Math.PI+this.angle+alpha)*rad
-        });
-        // console.log(points);
-        return points;
+        // original rectangle corners: 4 points
+        const corners = [
+            {
+                x: this.x - Math.sin(this.angle-alpha)*rad,
+                y: this.y - Math.cos(this.angle-alpha)*rad
+            },
+            {
+                x: this.x - Math.sin(this.angle+alpha)*rad,
+                y: this.y - Math.cos(this.angle+alpha)*rad
+            },
+            {
+                x: this.x - Math.sin(Math.PI+this.angle-alpha)*rad,
+                y: this.y - Math.cos(Math.PI+this.angle-alpha)*rad
+            },
+            {
+                x: this.x - Math.sin(Math.PI+this.angle+alpha)*rad,
+                y: this.y - Math.cos(Math.PI+this.angle+alpha)*rad
+            }
+        ];
+
+        // first corner cutting: 4 -> 8 points
+        const cut1 = 10;
+        const octagon = cutPolygonCorners(corners, cut1);
+
+        // Second corner cutting: 8 -> 16 points
+        const cut2 = 5;
+        return cutPolygonCorners(octagon, cut2);
     }
+
 
     #assesDamage(roadBorders){
         for(let i = 0; i<roadBorders.length; i++){
@@ -109,21 +119,25 @@ class Car{
     }
 
     update(roadBorders){
-        this.#move();
-        this.polygon = this.#createPolygon();
-        this.damage = this.#assesDamage(roadBorders);
+        if(!this.damaged){
+            this.#move();
+            this.polygon = this.#createPolygon();
+            this.damaged = this.#assesDamage(roadBorders);
+        }
         this.sensors.update();
     }
 
     draw(ctx){
+        
         ctx.save();
         ctx.beginPath();
+        // Draw the car polygon
         ctx.moveTo(this.polygon[0].x,this.polygon[0].y);
         for(let i=1;i<this.polygon.length;i++){
             ctx.lineTo(this.polygon[i].x,this.polygon[i].y);
         }
         ctx.closePath();
-        ctx.strokeStyle = "grey";
+        this.damaged ? ctx.strokeStyle = "red" : ctx.strokeStyle = "grey";
         ctx.lineWidth = 2;
         ctx.stroke();
         ctx.restore();
@@ -133,8 +147,11 @@ class Car{
         ctx.save();
         ctx.translate(this.x, this.y);
         ctx.rotate(-this.angle);
+        // ctx.scale(1.1,1.1); // Scale the image to its original size
         // Draw the car image only if it has been loaded successfully
         if (this.image.complete && this.image.naturalWidth > 0) { 
+            ctx.globalAlpha = this.damaged ? 0.7 : 1;
+            
             ctx.drawImage(
                 this.image,
                 - this.width/2,
