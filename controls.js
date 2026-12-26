@@ -1,5 +1,5 @@
 class Controls{
-    constructor(){
+    constructor(controlType){
         // Controls state
         this.forward = false;
         this.left = false;
@@ -7,8 +7,13 @@ class Controls{
         this.reverse = false;
         
         // Add keyboard listener (private method)
-        this.#addKeyBoardListener();
-        this.#addMobileControlListeners();
+        if(controlType === "Player"){
+            this.#addKeyBoardListener();
+            this.#addMobileControlListeners();
+        }else{
+            // traffic car starts moving when page is loaded
+            this.forward = true;
+        }
     }
 
     #addKeyBoardListener(){

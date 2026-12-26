@@ -1,15 +1,15 @@
 class Car{
-    constructor(x,y,width,height){
+    constructor(x,y,width,height,carType,maxSpeed){
         // Car properties
         this.x = x;
         this.y = y;
         this.width = width;
         this.height = height;
-
+        this.carType = carType
         // Car movement properties
         this.speed = 0;
         this.accelaration = 0.2;
-        this.maxSpeed = 5;
+        this.maxSpeed = maxSpeed;
         this.friction = 0.1;
         this.angle = 0;
         this.damaged = false;
@@ -23,8 +23,10 @@ class Car{
 
         
         // Controls & Sensors configurations
-        this.sensors = new Sensor(this, 7, 150, Math.PI/2);
-        this.control = new Controls();
+        if(this.carType === "Player"){
+            this.sensors = new Sensor(this, 7, 150, Math.PI/2);
+        }
+        this.control = new Controls(this.carType);
         
     }
 
@@ -124,34 +126,38 @@ class Car{
             this.polygon = this.#createPolygon();
             this.damaged = this.#assesDamage(roadBorders);
         }
-        this.sensors.update();
+        if(this.sensors){
+            this.sensors.update();
+        }
     }
 
     draw(ctx){
         
-        ctx.save();
-        ctx.beginPath();
-        // Draw the car polygon
-        ctx.moveTo(this.polygon[0].x,this.polygon[0].y);
-        for(let i=1;i<this.polygon.length;i++){
-            ctx.lineTo(this.polygon[i].x,this.polygon[i].y);
-        }
-        ctx.closePath();
-        this.damaged ? ctx.strokeStyle = "red" : ctx.strokeStyle = "grey";
-        ctx.lineWidth = 2;
-        ctx.stroke();
-        ctx.restore();
+        if(this.carType === "Player"){
+            ctx.save();
+            ctx.beginPath();
 
-        this.sensors.draw(ctx);
+            // draw the car polygon
+            ctx.moveTo(this.polygon[0].x,this.polygon[0].y);
+            for(let i=1;i<this.polygon.length;i++){
+                ctx.lineTo(this.polygon[i].x,this.polygon[i].y);
+            }
+            ctx.closePath();
+            this.damaged ? ctx.strokeStyle = "red" : ctx.strokeStyle = "grey";
+            ctx.lineWidth = 2;
+            ctx.stroke();
+            ctx.restore();
+
+            // draw the car sensor
+            this.sensors.draw(ctx);
+        }
 
         ctx.save();
         ctx.translate(this.x, this.y);
         ctx.rotate(-this.angle);
-        // ctx.scale(1.1,1.1); // Scale the image to its original size
         // Draw the car image only if it has been loaded successfully
         if (this.image.complete && this.image.naturalWidth > 0) { 
-            ctx.globalAlpha = this.damaged ? 0.7 : 1;
-            
+            ctx.globalAlpha = this.damaged ? 0.7 : 1; // opacity
             ctx.drawImage(
                 this.image,
                 - this.width/2,
