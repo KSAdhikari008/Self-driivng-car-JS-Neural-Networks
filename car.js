@@ -126,7 +126,7 @@ class Car{
             this.polygon = this.#createPolygon();
             this.damaged = this.#assesDamage(roadBorders);
         }
-        if(this.sensors){
+        if(this.sensors){ // only update the sensors if they exist (for player car)
             this.sensors.update();
         }
     }
