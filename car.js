@@ -78,7 +78,6 @@ class Car{
         this.y -= Math.cos(this.angle)*this.speed;
     }
 
-
     #createPolygon(){
         const rad = Math.hypot(this.width, this.height)/2;
         const alpha = Math.atan2(this.width, this.height);
@@ -112,22 +111,24 @@ class Car{
         return cutPolygonCorners(octagon, cut2);
     }
 
-
-    #assesDamage(roadBorders){
+    #assesDamage(roadBorders, traffic){
         for(let i = 0; i<roadBorders.length; i++){
             if(polygonIntersect(this.polygon, roadBorders[i])) return true;
+        }
+        for(let i = 0; i<traffic.length; i++){
+            if(polygonIntersect(this.polygon, traffic[i].polygon)) return true;
         }
         return false;
     }
 
-    update(roadBorders){
+    update(roadBorders, traffic){
         if(!this.damaged){
             this.#move();
             this.polygon = this.#createPolygon();
-            this.damaged = this.#assesDamage(roadBorders);
+            this.damaged = this.#assesDamage(roadBorders, traffic);
         }
         if(this.sensors){ // only update the sensors if they exist (for player car)
-            this.sensors.update();
+            this.sensors.update(roadBorders, traffic);
         }
     }
 

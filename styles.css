@@ -41,7 +41,7 @@ body{
         border-radius: 12px;
         background: rgba(25, 25, 25, 0.75);
         color: white;
-        font-size: 32px;
+        font-size: 42px;
         touch-action: none; /* prevents pan or zoom when touched (ex. continously pressed by user*/
         user-select: none; /* prevents from symbol/text being selected.*/
         -webkit-user-select: none;

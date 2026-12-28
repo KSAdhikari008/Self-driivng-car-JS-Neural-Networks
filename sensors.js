@@ -6,7 +6,7 @@ class Sensor{
         this.raySpread = raySpread;
 
         this.rays = [];
-
+        this.readings = []; // stores the intersection points of the rays with the road borders or traffic cars
     }
 
     #castRays(){
@@ -28,8 +28,22 @@ class Sensor{
         }
     }
 
-    update(){
+    #getReading(ray, roadBorders, traffic){
+
+    }
+
+    update(roadBorders, traffic){
         this.#castRays();
+        this.readings=[];
+        for(let i=0;i<this.rays.length;i++){
+            this.readings.push(
+                this.#getReading(
+                    this.rays[i],
+                    roadBorders,
+                    traffic
+                )
+            );
+        }
     }
 
     draw(ctx){
