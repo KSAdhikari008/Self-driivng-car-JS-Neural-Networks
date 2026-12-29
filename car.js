@@ -24,7 +24,7 @@ class Car{
         
         // Controls & Sensors configurations
         if(this.carType === "Player"){
-            this.sensors = new Sensor(this, 10, 150,3* Math.PI/8);
+            this.sensors = new Sensor(this, 100, 150,3* Math.PI/8);
         }
         this.control = new Controls(this.carType);
         

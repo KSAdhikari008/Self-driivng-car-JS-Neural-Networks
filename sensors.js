@@ -85,10 +85,10 @@ class Sensor{
             ctx.beginPath();
             ctx.moveTo(this.rays[i][0].x, this.rays[i][0].y);
             if(this.readings[i] !== null && this.readings[i] !== undefined){
-                ctx.strokeStyle = "#c81e00";
+                ctx.strokeStyle = "#fff9f82b";
                 ctx.lineTo(this.readings[i].x, this.readings[i].y);
             }else{
-                ctx.strokeStyle = "#eceddb";
+                ctx.strokeStyle = "#eceddb81";
                 ctx.lineTo(this.rays[i][1].x, this.rays[i][1].y);
             }
             ctx.stroke();
