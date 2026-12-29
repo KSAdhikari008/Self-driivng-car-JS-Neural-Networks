@@ -29,7 +29,15 @@ class Sensor{
     }
 
     #getReading(ray, roadBorders, traffic){
+        let touches = [];
 
+        for (let i = 0; i < roadBorders.length; i++) {
+            
+        }
+
+        for (let i = 0; i < traffic.length; i++) {
+            
+        }
     }
 
     update(roadBorders, traffic){
