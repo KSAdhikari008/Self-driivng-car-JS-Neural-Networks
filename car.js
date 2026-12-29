@@ -24,7 +24,7 @@ class Car{
         
         // Controls & Sensors configurations
         if(this.carType === "Player"){
-            this.sensors = new Sensor(this, 7, 150, Math.PI/2);
+            this.sensors = new Sensor(this, 10, 150,3* Math.PI/8);
         }
         this.control = new Controls(this.carType);
         
@@ -135,19 +135,19 @@ class Car{
     draw(ctx){
         
         if(this.carType === "Player"){
-            ctx.save();
-            ctx.beginPath();
+            // ctx.save();
+            // ctx.beginPath();
 
-            // draw the car polygon
-            ctx.moveTo(this.polygon[0].x,this.polygon[0].y);
-            for(let i=1;i<this.polygon.length;i++){
-                ctx.lineTo(this.polygon[i].x,this.polygon[i].y);
-            }
-            ctx.closePath();
-            this.damaged ? ctx.strokeStyle = "red" : ctx.strokeStyle = "grey";
-            ctx.lineWidth = 2;
-            ctx.stroke();
-            ctx.restore();
+            // // draw the car polygon
+            // ctx.moveTo(this.polygon[0].x,this.polygon[0].y);
+            // for(let i=1;i<this.polygon.length;i++){
+            //     ctx.lineTo(this.polygon[i].x,this.polygon[i].y);
+            // }
+            // ctx.closePath();
+            // this.damaged ? ctx.strokeStyle = "red" : ctx.strokeStyle = "grey";
+            // ctx.lineWidth = 2;
+            // ctx.stroke();
+            // ctx.restore();
 
             // draw the car sensor
             this.sensors.draw(ctx);

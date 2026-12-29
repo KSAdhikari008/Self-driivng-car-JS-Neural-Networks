@@ -32,12 +32,36 @@ class Sensor{
         let touches = [];
 
         for (let i = 0; i < roadBorders.length; i++) {
-            
+            const touch = getIntersection(
+                ray[0],
+                ray[1],
+                roadBorders[i][0],
+                roadBorders[i][1]
+            )
+
+            if(touch) touches.push(touch);
         }
 
         for (let i = 0; i < traffic.length; i++) {
-            
+            const poly = traffic[i].polygon;
+            for(let j = 0;j < poly.length;j++){
+                const touch = getIntersection(
+                    ray[0],
+                    ray[1], 
+                    poly[j],
+                    poly[(j+1)%poly.length]
+                );
+                if(touch) touches.push(touch);
+            }
         }
+
+        if(touches.length === 0) return null;
+        
+        // offset is the distance from the startto the intersection point along the ray
+        // return the touch with the minimum offset (closest intersection point)
+        const offsets = touches.map((e) => e.offset);
+        const minOffset = Math.min(...offsets);
+        return touches.find(e=>e.offset === minOffset)
     }
 
     update(roadBorders, traffic){
@@ -55,13 +79,20 @@ class Sensor{
     }
 
     draw(ctx){
-        ctx.strokeStyle = "skyblue";
+        ctx.save();
         ctx.lineWidth = 3;
         for(let i = 0; i<this.rayCount; i++){
             ctx.beginPath();
             ctx.moveTo(this.rays[i][0].x, this.rays[i][0].y);
-            ctx.lineTo(this.rays[i][1].x, this.rays[i][1].y);
+            if(this.readings[i] !== null && this.readings[i] !== undefined){
+                ctx.strokeStyle = "#c81e00";
+                ctx.lineTo(this.readings[i].x, this.readings[i].y);
+            }else{
+                ctx.strokeStyle = "#eceddb";
+                ctx.lineTo(this.rays[i][1].x, this.rays[i][1].y);
+            }
             ctx.stroke();
         }
+        ctx.restore();
     }
 }
