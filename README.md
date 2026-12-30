@@ -10,6 +10,9 @@
 
    - **Road rendering:** A three-lane road with solid outer edges and dashed lane dividers.
    - **Player-controlled car:** Forward, reverse, steering, acceleration, and friction-based deceleration.
+   - **Traffic:** A traffic car moves forward along the middle lane.
+   - **Sensors:** The player car has 100 forward-facing rays that detect road borders and traffic polygons.
+   - **Collision detection:** Road-border and traffic collisions mark the affected car as damaged.
    - **Camera tracking:** The canvas context is translated while drawing to keep the car at a fixed vertical screen position.
    - **Animation loop:** The scene updates and redraws using `requestAnimationFrame`.
 
@@ -85,7 +88,7 @@
 
    #### Steering and Reverse Movement
 
-   Steering changes the angle by `0.03` radians per update while the car is moving:
+   Steering changes the angle by `0.025` radians per update while the car is moving:
 
    ```js
    const flip = this.speed > 0 ? 1 : -1;
@@ -125,11 +128,11 @@
    ## Current Limitations
 
    - The car is manually controlled; there is no autonomous driving or neural network.
-   - Sensors, traffic, and collision detection are not implemented.
-   - The canvas is 200 pixels wide and uses the window height when the page loads; it does not currently resize with the window.
+   - Sensor readings are displayed but are not used for autonomous steering or braking.
+   - The canvas is 220 pixels wide and uses the window height when the page loads; it does not currently resize with the window.
    - Movement and friction are updated per animation frame rather than based on elapsed time, so driving behavior can vary with frame rate.
 
    ## Project Purpose
 
-   This project is an early step toward exploring driving simulations. The current focus is on canvas rendering, basic vehicle movement, keyboard input, and camera tracking. Sensor simulation and autonomous driving are possible future extensions, not current features.
+   This project is an early step toward exploring driving simulations. The current focus is on canvas rendering, basic vehicle movement, keyboard input, camera tracking, sensor ray casting, traffic, and collision detection. Autonomous driving and machine-learning behavior are possible future extensions, not current features.
 

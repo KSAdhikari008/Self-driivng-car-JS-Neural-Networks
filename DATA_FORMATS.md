@@ -209,23 +209,23 @@
    The player car has one `Sensor` object created with:
 
    ```js
-   new Sensor(this, 7, 150, Math.PI / 2)
+   new Sensor(this, 100, 150, 3 * Math.PI / 8)
    ```
 
    The arguments are:
 
-   - `7` — ray count
+   - `100` — ray count
    - `150` — ray length in pixels
-   - `Math.PI / 2` — total ray spread in radians (`90°`)
+   - `3 * Math.PI / 8` — total ray spread in radians (`67.5°`)
 
    The sensor stores:
 
    ```js
    {
        car: carObject,
-       rayCount: 7,
+       rayCount: 100,
        rayLength: 150,
-       raySpread: Math.PI / 2,
+       raySpread: 3 * Math.PI / 8,
        rays: [],
        readings: []
    }
@@ -247,17 +247,9 @@
 
    `rays.length` is always `rayCount` after `sensor.update()` calls `#castRays()`.
 
-   ### Sensor reading data: actual and intended formats
+   ### Sensor reading data
 
-   The current `sensors.js` has an empty `#getReading()` method. Therefore, the current actual `readings` array is:
-
-   ```js
-   [undefined, undefined, undefined, undefined, undefined, undefined, undefined]
-   ```
-
-   This happens because `update()` pushes the return value of `#getReading()` once for every ray. The current method returns `undefined`, so there is one `undefined` entry per ray.
-
-   The intended reading format is one reading per ray, where each reading is the closest intersection object or `null`:
+   `sensor.update()` clears `readings`, then pushes one result for every ray:
 
    ```js
    [
@@ -268,22 +260,21 @@
    ]
    ```
 
-   For a completed sensor implementation:
+   Each reading corresponds to the ray at the same array index:
 
-   - `readings.length` should equal `rays.length` and `rayCount`.
-   - Each reading should correspond to the ray at the same array index.
-   - A reading should be the closest intersection with a road border or traffic-car polygon.
-   - `null` should mean that ray did not intersect anything within its length.
-   - The intersection object should use `{ x, y, offset }`.
-   - `offset` should be the ray's interpolation position from `0` to `1`, allowing the closest intersection to be selected.
+   - An intersection object means the ray hit a road border or traffic-car polygon.
+   - `null` means the ray did not intersect anything within its length.
+   - `readings.length` equals `rays.length` and `rayCount`.
+   - The intersection object uses `{ x, y, offset }`.
+   - `offset` is the ray's interpolation position from `0` to `1`.
 
-   The intended `#getReading()` implementation would collect intersections from:
+   `#getReading()` collects intersections from:
 
    1. Each road border segment in `roadBorders`.
    2. Each segment of every traffic car's polygon.
    3. The ray segment itself.
 
-   It would compare all returned intersections and keep the one with the smallest `offset`. The current file has the loops for road borders and traffic cars but they are empty, so this closest-intersection selection is not implemented yet.
+   It compares all returned intersections and keeps the one with the smallest `offset`, which is the closest hit along the ray.
 
    ### Collision and polygon-intersection data
 
@@ -309,7 +300,7 @@
    traffic[i].polygon  // array of point objects
    ```
 
-   The player car's sensor is currently separate from damage detection. Sensor readings do not affect movement or damage because `#getReading()` is empty.
+   The player car's sensor is separate from damage detection. Sensor readings are drawn by `Sensor.draw()` but do not currently affect movement or damage.
 
    ### Summary table
 
@@ -327,5 +318,4 @@
    | Car collision polygon | Array of point objects | `car.polygon` |
    | Sensor rays | Array of segment arrays | `car.sensors.rays` |
    | One sensor ray | Array `[startPoint, endPoint]` | `car.sensors.rays[0]` |
-   | Sensor readings (current) | Array with one `undefined` per ray | `car.sensors.readings` |
-   | Sensor readings (intended) | Array of intersection objects or `null` | `[{ x, y, offset }, null, ...]` |
+   | Sensor readings | Array of intersection objects or `null` | `car.sensors.readings` |
